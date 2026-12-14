@@ -70,7 +70,7 @@ function player(world) {
 }
 
 async function start() {
-  if (!capture && (!import.meta.env.PROD || !['localhost', '127.0.0.1'].includes(location.hostname))) {
+  if (!capture) {
     inject()
   }
   const world = await expedition(canvas)
