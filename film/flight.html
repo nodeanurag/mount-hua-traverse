@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <title>Mount Hua Traverse · Flight</title>
+    <link rel="icon" href="/seal.svg">
+    <link rel="stylesheet" href="/src/style.css">
+    <style>
+      body.flight { background: #100f18; height: 100dvh; display: grid; place-items: center }
+      .flight canvas { width: min(100vw, 177.77778dvh); height: min(100dvh, 56.25vw); cursor: pointer }
+      .flight main { background: linear-gradient(#100e1d6e,transparent 24%,transparent 66%,#100c1bb5) }
+      .flight a { gap: 8px; padding: 0 17px; height: 40px }
+      .player { position: absolute; bottom: var(--pad); left: var(--pad); right: var(--pad); pointer-events: auto }
+      .player div { display: flex; align-items: center; gap: 12px }
+      select { font: 25px Georgia, serif; background: transparent; color: inherit; border: none; text-shadow: 0 1px 6px #0009; cursor: pointer; width: min(340px,88vw) }
+      option { color: #18121c; font: 18px Georgia, serif }
+      input { width: 100%; margin: 14px 0; accent-color: #ffdfaa; cursor: pointer }
+      #clock { font-variant-numeric: tabular-nums; margin-left: auto }
+      #sound { width: 89px; font: inherit }
+      #play { font-size: 16px }
+      @media (orientation: portrait) {
+        .player { bottom: auto; top: calc(50dvh + 28.125vw + 21px) }
+        .flight a { padding: 0 11px; font-size: 12px }
+      }
+      @media (max-height: 460px) { .player { bottom: 10px } select { font-size: 18px } input { margin: 4px 0 } }
+    </style>
+  </head>
+  <body class="flight">
+    <canvas aria-label="Mount Hua film preview"></canvas>
+    <div id="loading" role="status"><img src="/seal.svg" alt="">Preparing the flight</div>
+    <main hidden>
+      <header>
+        <div class="title"><img src="/seal.svg" alt=""><div>Mount Hua<small>Traverse</small></div></div>
+        <nav><a href="/">← &nbsp;Walk the ridge</a></nav>
+      </header>
+      <div class="player">
+        <select aria-label="Choose a take"></select>
+        <input type="range" min="0" step="0.03333333333333" value="0" aria-label="Seek">
+        <div>
+          <button id="play" aria-label="Pause">Ⅱ</button>
+          <button id="sound" aria-pressed="false">Sound off</button>
+          <span id="clock"></span>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="./flight.js"></script>
+  </body>
+</html>
