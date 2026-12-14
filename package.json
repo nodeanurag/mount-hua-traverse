@@ -1,0 +1,21 @@
+{
+  "name": "mount-hua-traverse",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "bake": "node scripts/bake.mjs",
+    "dev": "node scripts/bake.mjs && vite",
+    "build": "node scripts/bake.mjs && vite build",
+    "preview": "vite preview",
+    "film:scout": "node scripts/bake.mjs && node film/render.mjs --scout",
+    "film:render": "node scripts/bake.mjs && node film/render.mjs"
+  },
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1",
+    "three": "0.184.0"
+  },
+  "devDependencies": {
+    "playwright-core": "1.58.2",
+    "vite": "^7.2.2"
+  }
+}

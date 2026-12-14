@@ -1,0 +1,15 @@
+node_modules/
+dist/
+public/generated/
+film/output/
+*.partial.*
+plan.md
+HANDOFF.md
+AGENT.md
+SKILL.md
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
