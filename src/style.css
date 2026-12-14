@@ -1,0 +1,79 @@
+* { box-sizing: border-box }
+:root { color: #fff7e9; font: 14px 'Segoe UI', sans-serif; --pad: clamp(22px, 3.2vw, 60px); --gold: #ffda98 }
+body { margin: 0; background: #282336; overflow: hidden; user-select: none }
+canvas { display: block; width: 100vw; height: 100dvh; outline: none; touch-action: none; cursor: grab }
+canvas:active { cursor: grabbing }
+#loading { position: fixed; inset: 0; background: #282336; align-items: center; justify-content: center; flex-direction: column; gap: 18px; font: 22px Georgia, serif }
+#loading:not([hidden]) { display: flex }
+#loading img { width: 48px }
+main { position: fixed; inset: 0; pointer-events: none; text-shadow: 0 2px 9px #1c101ccb; transition: opacity .55s; background: linear-gradient(#14162954,transparent 21%, transparent 66%,#1813278c) }
+main.locked { opacity: 0 }
+header, nav, .title, .altitude, .hints, .hints span, .caption, button, a { display: flex; align-items: center }
+header { justify-content: space-between; align-items: flex-start; margin: calc(var(--pad) * .75) var(--pad) }
+.brand { display: flex; flex-direction: column; align-items: flex-start; gap: 10px }
+.title { font: 27px/.96 Georgia, 'Times New Roman', serif; letter-spacing: -.8px; gap: 13px }
+.title img { width: 43px; filter: drop-shadow(0 2px 4px #43182533) }
+small { display: block; font: 600 10px/1 'Segoe UI', sans-serif; text-transform: uppercase; letter-spacing: .43em; margin: 8px 0 0 2px }
+nav { gap: 10px; pointer-events: auto }
+button, a { background: #211a285e; backdrop-filter: blur(14px); color: inherit; height: 43px; min-width: 43px; border-radius: 30px; justify-content: center; border: 1px solid #fff5dc70; cursor: pointer; text-decoration: none; transition: background .2s }
+button:hover, a:hover { background: #211a28a6 }
+[hidden] { display: none !important }
+.film, #ride { padding: 0 17px; gap: 8px; font: 500 13px 'Segoe UI', sans-serif; white-space: nowrap }
+.film svg { width: 15px; fill: currentColor; stroke-width: 1 }
+#ride kbd { margin: 0; min-width: 19px; height: 20px; padding: 1px 4px; font-size: 11px }
+#ride[aria-pressed=true] { color: #d6fff6; border-color: #91e5d9; background: #104344ce }
+#sound[aria-pressed=false] .on, #sound[aria-pressed=true] .off { display: none }
+svg { width: 21px; stroke: currentColor; fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.65 }
+.place { position: absolute; left: var(--pad); bottom: var(--pad) }
+.caption { gap: 12px; font: 600 11px 'Segoe UI', sans-serif; letter-spacing: .24em; color: var(--gold); text-transform: uppercase }
+#han { font: 18px Georgia, 'SimSun', serif; letter-spacing: .19em }
+.caption i { width: 29px; height: 1px; background: currentColor; opacity: .85 }
+h1 { font: 400 clamp(38px, 4.1vw, 73px)/1.13 Georgia, 'Times New Roman', serif; margin: 7px 0 11px; letter-spacing: -.04em }
+.altitude { font-size: 16px; letter-spacing: .08em; gap: 5px; font-variant-numeric: tabular-nums }
+.altitude svg { width: 24px; margin-right: 5px; stroke-width: 1.55; color: var(--gold) }
+.hints, .touch { position: absolute; bottom: var(--pad); left: 50%; transform: translateX(-50%); white-space: nowrap; transition: opacity .6s; font-size: 13px; font-weight: 500; background: #17132059; padding: 13px 20px; border-radius: 32px; border: 1px solid #ffffff38; backdrop-filter: blur(10px) }
+.hints span + span { margin-left: 18px; padding-left: 18px; border-left: 1px solid #ffffff45 }
+kbd { border: 1px solid #fff8; border-radius: 5px; font: 500 12px 'Segoe UI', sans-serif; height: 23px; min-width: 23px; padding: 2px 5px; text-align: center; margin-right: 3px }
+kbd:last-child, .hints svg { margin-right: 9px }
+.hints svg { width: 17px }
+.touch { display: none }
+.moving :is(.hints,.touch) { opacity: 0 }
+.locked nav { pointer-events: none }
+.compass { position: absolute; bottom: calc(var(--pad) - 12px); right: calc(var(--pad) - 10px); width: 99px; stroke-width: 1; filter: drop-shadow(0 1px 4px #180d1f9e) }
+.compass text { text-anchor: middle; fill: currentColor; stroke: none; font: 600 11px Georgia,serif }
+#quest { display: flex; align-items: center; gap: 10px; pointer-events: auto; font-size: 12px; letter-spacing: .04em; color: #fff7e9e0 }
+.seals { display: flex; align-items: center; gap: 7px; padding-left: 2px }
+.seal { width: 9px; height: 9px; transform: rotate(45deg); border: 1.5px solid #fff7e97a; background: transparent; transition: transform .35s, border-color .35s, background .35s, box-shadow .35s }
+.seal.claimed { border-color: var(--seal-color, var(--gold)); background: var(--seal-color, var(--gold)); box-shadow: 0 0 10px var(--seal-color, var(--gold)); transform: rotate(45deg) scale(1.18) }
+#quest-count { color: var(--gold); font-weight: 600; font-variant-numeric: tabular-nums }
+#quest-next { opacity: .88 }
+#reset-game { height: 26px; min-width: 0; padding: 0 11px; font-size: 11px; border-color: #91e5d988; color: #d6fff6 }
+#toast { position: fixed; top: 18%; left: 50%; transform: translate(-50%, -8px); pointer-events: none; background: #171222cc; backdrop-filter: blur(14px); border: 1px solid #ffda9875; border-radius: 999px; padding: 12px 24px; font: 500 16px Georgia, 'Times New Roman', serif; letter-spacing: .03em; color: #fff7e9; text-align: center; box-shadow: 0 10px 32px #0b07148c; opacity: 0; transition: opacity .45s, transform .45s; z-index: 20 }
+#toast.visible { opacity: 1; transform: translate(-50%, 0) }
+#toast.finale { border-color: #64fff1; background: #102430dd; color: #e9fffb; box-shadow: 0 0 36px #64fff14d }
+@media (pointer:coarse) { .hints, #ride kbd { display: none } .touch { display: block } }
+@media (max-width: 1080px) { .hints { left: auto; right: calc(100px + var(--pad)); transform: none; padding: 10px 15px } }
+@media (max-width: 900px) {
+  .title { font-size: 21px; gap: 8px } small { font-size: 8px; margin-top: 6px } .title img { width: 34px }
+  .compass { width: 81px; bottom: 77px } .place { bottom: 88px } .hints, .touch { left: 50%; right: auto; transform: translateX(-50%); bottom: 18px }
+  .hints span:nth-child(2) { display: none } button, a { height: 38px; min-width: 38px } nav { gap: 7px }
+}
+@media (max-width: 610px) {
+  #expand, .film span, #ride kbd { display: none }
+  h1 { font-size: 34px; max-width: 70vw }
+  #ride { font-size: 12px; padding: 0 11px; gap: 5px }
+  .film { padding: 0 }
+  #quest { gap: 7px; font-size: 11px }
+  #quest-next { max-width: 34vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+  #toast { width: max-content; max-width: 88vw; font-size: 14px; padding: 10px 18px }
+}
+@media (max-width: 480px) {
+  :root { --pad: 16px }
+  .title { font-size: 18px; gap: 6px }
+  .title img { width: 28px }
+  nav { gap: 5px }
+  #ride { font-size: 11.5px; padding: 0 9px }
+  #ride svg { display: none }
+}
+@media (max-width: 370px) { :root { --pad: 14px } .title img { width: 28px } .title { font-size: 18px } .title small { letter-spacing: .28em } }
+@media (max-width: 345px) { .title img { display: none } nav { gap: 5px } }

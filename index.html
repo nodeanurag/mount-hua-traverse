@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <title>Mount Hua Traverse</title>
+    <link rel="icon" href="/seal.svg">
+    <link rel="stylesheet" href="/src/style.css">
+  </head>
+  <body>
+    <canvas tabindex="0" aria-label="Mount Hua. Click to look, move with WASD or the arrow keys, F to fly or land, Shift to accelerate, Escape to release."></canvas>
+    <div id="loading" role="status"><img src="/seal.svg" alt="">Ascending to North Peak</div>
+    <main hidden>
+      <header>
+        <div class="brand">
+          <div class="title"><img src="/seal.svg" alt=""><div>Mount Hua<small>Traverse</small></div></div>
+          <aside id="quest" aria-label="Five Peak Swords">
+            <div class="seals" id="seals"></div>
+            <span id="quest-count">0/5</span>
+            <span id="quest-next"></span>
+            <button id="reset-game" type="button" hidden>Play again</button>
+          </aside>
+        </div>
+        <nav aria-label="View controls">
+          <button id="ride" aria-pressed="false" aria-keyshortcuts="F" title="Fly on the sword (F)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 14 10-11 4-1-1 4-10 11M5 11l8 8m-5-3-5 5m-1-2 3 3M2 6h5m-2-2v4"/></svg>
+            <span>Sword flight</span><kbd>F</kbd>
+          </button>
+          <a class="film" href="/film/flight.html" aria-label="Watch film"><svg viewBox="0 0 20 20"><path d="m5 3 11 7-11 7Z"/></svg><span>Watch film</span></a>
+          <button id="sound" title="Enable sound (M)" aria-label="Sound (M)" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="off" d="m16 10 5 5m-5 0 5-5"/><path class="on" d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg>
+          </button>
+          <button id="expand" aria-label="Toggle fullscreen" title="Toggle fullscreen">
+            <svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
+          </button>
+        </nav>
+      </header>
+      <section class="place" aria-label="Current location">
+        <div class="caption"><span lang="zh" id="han"></span><i></i><span id="roman"></span></div>
+        <h1></h1>
+        <div class="altitude"><svg viewBox="0 0 28 18"><path d="m1 16 9-14 5.4 8.3 3.8-5.5L27 16ZM6 8.5l4-1.2 3.8 1.4M15.4 10.3l-2 3"/></svg><span id="elevation"></span> m</div>
+      </section>
+      <div class="hints">
+        <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Walk</span>
+        <span><kbd>Shift</kbd> Boost</span>
+        <span><svg viewBox="0 0 20 26"><rect x="2" y="1" width="16" height="24" rx="8"/><path d="M10 6v4"/></svg> Click to look</span>
+      </div>
+      <div class="touch">Drag left to walk &nbsp; · &nbsp; Drag right to look</div>
+      <svg class="compass" viewBox="-48 -48 96 96" aria-label="Compass">
+        <circle r="32" opacity=".48"/><circle r="28" stroke-dasharray=".9 6.43" stroke-width="3"/>
+        <g id="target-dial"><circle id="target-pip" cx="0" cy="-28" r="3.4" fill="#64fff1" stroke="#181327" stroke-width="1.2"/></g>
+        <g id="dial"><text y="-36">N</text><path fill="#f25746" stroke="none" d="M0-24 5 2 0 0-5 2Z"/><path fill="#fff4df" stroke="none" d="M0 24 5 2 0 0-5 2Z"/></g>
+      </svg>
+    </main>
+    <div id="toast" role="status" aria-live="polite" hidden></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
