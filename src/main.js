@@ -10,7 +10,7 @@ const canvas = $('canvas'), hud = $('main')
 
 async function start() {
   const params = new URLSearchParams(location.search)
-  if (!params.has('review') && (!import.meta.env.PROD || !['localhost', '127.0.0.1'].includes(location.hostname))) {
+  if (!params.has('review')) {
     inject()
   }
   const world = await expedition(canvas, { game: true })
